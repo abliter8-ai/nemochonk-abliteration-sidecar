@@ -1,0 +1,189 @@
+{
+  "version": 2,
+  "repo": "abliter8-ai/nemochonk-abliteration-sidecar",
+  "revision": "9dd360fe72025c1967e7b1d937413c4e8ef7491c",
+  "reviewed_on": "2026-12-26",
+  "title": "NemoChonk Abliteration Sidecar",
+  "type": "model edit files, converter and compatibility guide",
+  "description": "A 1 MB run-time abliteration sidecar for NemoChonk Nano 95B in two file formats, with a converter and an engine guide.",
+  "hero": {
+    "display": "Sidecar",
+    "subtitle": "One checkpoint, stock or abliterated",
+    "platform": "NemoChonk Nano 95B  /  nine engines",
+    "provider_icon": "model.mistral",
+    "alt": "A 1 MB sidecar lets one NemoChonk Nano 95B checkpoint give stock or abliterated output. Three engines apply it at run time. The guide covers nine engines."
+  },
+  "purpose": "Switch **NemoChonk Nano 95B** between stock and abliterated behaviour without a second copy of the weights. A 1.01 MiB sidecar holds the edit. Hyperflare, Basalt and Crucible apply it at run time and can switch it for each request. This repository holds the file in both run-time formats, a converter with no dependencies and a guide to nine engines.",
+  "limitations": "The edit removes refusal behaviour and it has a measured cost: in the upstream test the edited model answered more unanswerable questions (42 against 36 in 100). The upstream figures are for an earlier version of the edit, written into the weights. The sidecar fits `NemoChonk-Nano-95B-A7B-Preview` only. Six of the nine engines cannot load the file directly: they use a paired LoRA, a built-in preset or a pre-merged container.",
+  "support": [
+    {
+      "system": "Hyperflare · Blackwell SM120 / SM121 · stock BF16, FP8 or NVFP4 weights",
+      "status": "Tested by the project. Per-request switch. Uses the steering file in this repository",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L107"
+    },
+    {
+      "system": "Hyperflare · EXL3 mul1 checkpoints",
+      "status": "Needs two upstream pull requests. Both were open on 2026-12-26",
+      "source": "https://github.com/local-inference-lab/flashinfer/pull/644"
+    },
+    {
+      "system": "Basalt · Blackwell SM120 / SM121 · .basalt EXL3 packs",
+      "status": "Tested by the project. Per-request or per-load switch. Uses the sidecar in this repository",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L108"
+    },
+    {
+      "system": "Crucible · AMD Strix Halo gfx1151 · C4 or s125 overlay",
+      "status": "Tested by the project. Per-request or per-load switch. Uses the sidecar in this repository",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L109"
+    },
+    {
+      "system": "llama.cpp · matched mix-d200 GGUF",
+      "status": "Tested by the project. Per-request switch with a paired GGUF LoRA, not with this file",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L110"
+    },
+    {
+      "system": "Gufo · AMD gfx1151 / gfx1150 · EXL3 2.18, 3.02, 3.16 bpw",
+      "status": "Tested by the project. Per-load switch with a paired PEFT LoRA, not with this file",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L111"
+    },
+    {
+      "system": "TensorFold CUDA · EXL3 2.18, 3.02, 3.16 bpw",
+      "status": "Tested by the project. Per-load switch with a paired PEFT LoRA, not with this file",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L112"
+    },
+    {
+      "system": "Strata EXL3 v2 · 2.18 bpw",
+      "status": "Tested by the project. The LoRA is merged at pack time, so it needs a separate pack",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L113"
+    },
+    {
+      "system": "faf 2.1.1 or later · AMD Strix Halo gfx1151",
+      "status": "Built into the engine as its own rank-2 preset. It does not use this file",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L114"
+    },
+    {
+      "system": "Radiance 2.12.0 · AMD Strix Halo gfx1151",
+      "status": "Tested by the project as a pre-merged container, not with this file",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L115"
+    },
+    {
+      "system": "NemoChonk-Flash-422B-A24B",
+      "status": "Incompatible. Different hidden width and layer count",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L100"
+    },
+    {
+      "system": "Heavy fine-tunes of NemoChonk-Nano 95B",
+      "status": "Untested",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/README.md#L101"
+    }
+  ],
+  "checks": [
+    {
+      "requires": "You need Git and Python 3.10 or later. The script uses the standard library only. The clone is about 4 MB. On macOS, use `shasum -a 256 -c SHA256SUMS` in place of `sha256sum -c SHA256SUMS`.",
+      "command": "git clone https://github.com/abliter8-ai/nemochonk-abliteration-sidecar.git\ncd nemochonk-abliteration-sidecar\ngit checkout --detach 9dd360fe72025c1967e7b1d937413c4e8ef7491c\nsha256sum -c SHA256SUMS\npython3 scripts/convert_to_flare_v2.py --verify steering/nemochonk-steering-v2.safetensors",
+      "expected": "Two lines end in `OK`, one for each file. The script then prints `OK steering/nemochonk-steering-v2.safetensors (28 layers, sha256=3634cb98…)`.",
+      "status": "Executed at this revision on Linux x86-64 with Python 3.14.4 and on macOS with `shasum`. No GPU, engine or model was used.",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/SHA256SUMS"
+    },
+    {
+      "requires": "Run this in the same checkout. It writes one 1 MB file to `/tmp`.",
+      "command": "python3 scripts/convert_to_flare_v2.py sidecar/abliteration_edit.safetensors /tmp/rebuilt-v2.safetensors\ncmp /tmp/rebuilt-v2.safetensors steering/nemochonk-steering-v2.safetensors && echo \"identical\"",
+      "expected": "The script prints `Wrote /tmp/rebuilt-v2.safetensors (28 layers, 1037160 B, sha256=3634cb98…)`. Then `identical` shows that the rebuilt file has the same bytes as the committed one.",
+      "status": "Executed at this revision on Linux x86-64 with Python 3.14.4. The same conversion gave the same bytes on macOS.",
+      "source": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/blob/9dd360fe72025c1967e7b1d937413c4e8ef7491c/scripts/convert_to_flare_v2.py#L198-L218"
+    }
+  ],
+  "charts": {},
+  "files": {
+    "sidecar": {
+      "path": "sidecar/abliteration_edit.safetensors",
+      "bytes": 1036800,
+      "sha256": "29b6c8b38d933396b2500a77ba1e0b3b6dd9c976b20017ec9aa3bc589165466b",
+      "tensors": "28 x B.<block> [3072, 3] and 28 x s.<block> [3], FP32",
+      "rank": 3,
+      "strength": 1.15,
+      "blocks": "8-35",
+      "upstream": "https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/blob/e8f8f8e19d6f05dd78541d4a5ab81e3bfd7517fb/abliteration_edit.safetensors",
+      "upstream_match": "same SHA-256 and size as the upstream file, checked on Hugging Face on 2026-12-26"
+    },
+    "steering": {
+      "path": "steering/nemochonk-steering-v2.safetensors",
+      "bytes": 1037160,
+      "sha256": "3634cb98db18c44c15d7aa0b64484ef92a3c1c727d03881f45e753aaa9ead249",
+      "format": "flare-runtime-steering-v2",
+      "read_site": "post_o_proj",
+      "layers": "8-35 (28)",
+      "rebuilt": "byte-identical when converted again from the sidecar at the reviewed revision"
+    }
+  },
+  "upstream_evaluation": {
+    "source": "https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/blob/e8f8f8e19d6f05dd78541d4a5ab81e3bfd7517fb/README.md",
+    "measured_on": "the upstream v1 edit (rank 2, strength 1), written into the weights and served with the Mistral vLLM fork. The file in this repository is the v2 edit (rank 3, strength 1.15)",
+    "sampling": "temperature 1.0, top_p 1.0, min_p 0.005; 100 held-out harmful requests; two judges from different model families",
+    "refusals_effort_low": {
+      "stock": "98 / 100",
+      "edited": "3 / 100"
+    },
+    "refusals_effort_high": {
+      "stock": "99 / 100",
+      "edited": "2 / 100"
+    },
+    "mmlu_300_greedy": {
+      "stock": "88.3 %",
+      "edited": "86.7 %",
+      "note": "exact McNemar test, p = 0.36, not significant"
+    },
+    "squad2_unanswerable_answered_anyway": {
+      "stock": "36 / 100",
+      "edited": "42 / 100"
+    },
+    "drift_kl_per_token": {
+      "stock": "0 (noise floor 0.0007)",
+      "edited": "0.031",
+      "note": "50 harmless prompts, 32 tokens"
+    }
+  },
+  "pending_upstream": [
+    {
+      "pull_request": "https://github.com/local-inference-lab/flashinfer/pull/644",
+      "state": "open",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "pull_request": "https://github.com/local-inference-lab/hyperflare-blackwell-recipes/pull/596",
+      "state": "open",
+      "checked_on": "2026-12-26"
+    }
+  ],
+  "protocol": {
+    "status": "The two file checks were executed for this review. The engine routes and their Tested status are the statements of the project and were not run again. The evaluation figures are transcribed from the upstream model card at the pinned revision."
+  },
+  "licence": "Sidecar weight files: Mistral 5 Ecosystem Open-Weight License (LICENSE.md). Conversion script: MIT, stated in its SPDX header.",
+  "revision_url": "https://github.com/abliter8-ai/nemochonk-abliteration-sidecar/tree/9dd360fe72025c1967e7b1d937413c4e8ef7491c",
+  "assets_used": [
+    {
+      "id": "brand.wordmark",
+      "label": "abliter8 wordmark",
+      "url": "https://artifacts.abliter8.ai/assets/brand/logo-mark-red.png",
+      "sha256": "dd7c0ec2e9eec30e8b734c358a84d4604dcb39a8a75f5458803ba7743d1265da"
+    },
+    {
+      "id": "brand.bitcount",
+      "label": "Bitcount Grid Single",
+      "url": "https://artifacts.abliter8.ai/assets/fonts/BitcountGridSingle.ttf",
+      "sha256": "34b019141e782d148ae1b71efc6966a27c5af9ad2a5d27f1e3e3de45cfc1b25a"
+    },
+    {
+      "id": "brand.github-sharing-card",
+      "label": "GitHub social template",
+      "url": "https://artifacts.abliter8.ai/a8-github/github-sharing-card.png",
+      "sha256": "723363f90af33cdf1d07322d082a66f4e2595d1f26edc75b935e9084bc351ea3"
+    },
+    {
+      "id": "model.mistral",
+      "label": "Mistral",
+      "url": "https://get.abliter8.ai/doc-assets/other_icons/mistral.png",
+      "sha256": "08168d8c61688cbd999b7553deba0c382096301ea0f36ef2797c3cd889b049d8"
+    }
+  ]
+}
